@@ -2,7 +2,6 @@ package userSig
 
 import (
 	"github.com/tencentyun/tls-sig-api-v2-golang/tencentyun"
-	"strconv"
 )
 
 type UserSigService struct {
@@ -18,8 +17,7 @@ func NewUserSigService(appID int64, secretKey string) *UserSigService {
 }
 
 func (s *UserSigService) GenUserSig(userID string, expire uint32) (string, error) {
-	appId, _ := strconv.Atoi(userID)
-	sig, err := tencentyun.GenUserSig(appId, s.secretKey, userID, int(expire))
+	sig, err := tencentyun.GenUserSig(int(s.appID), s.secretKey, userID, int(expire))
 	if err != nil {
 		return "", err
 	}
